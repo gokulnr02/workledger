@@ -6,6 +6,8 @@ export async function connectDatabase(mongoUri) {
     return
   }
 
-  await mongoose.connect(mongoUri)
+  await mongoose.connect(mongoUri, {
+    serverSelectionTimeoutMS: 10000,
+  })
   console.log('MongoDB connected')
 }

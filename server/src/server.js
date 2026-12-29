@@ -5,7 +5,11 @@ import { connectDatabase } from './config/db.js'
 const port = Number(process.env.PORT) || 5000
 
 async function startServer() {
-  await connectDatabase(process.env.MONGODB_URI)
+  try {
+    await connectDatabase(process.env.MONGODB_URI)
+  } catch (error) {
+    console.error('MongoDB connection failed. The API will start, but database operations will fail:', error.message)
+  }
 
   app.listen(port, () => {
     console.log(`Workledger API running on http://localhost:${port}`)
