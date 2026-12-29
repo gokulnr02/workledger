@@ -8,6 +8,17 @@ function validate(req, res) {
     res.status(400).json({ success: false, message: 'Validation failed', errors: errors.array() })
     return false
   }
+
+  function resolveMenuUrl(menu) {
+    const code = String(menu.menuCode || '').toUpper().replace(/[\s-]+/g, '_')
+    const name = String(menu.menuName || '').toLowerCase().trim()
+    if (code === 'EMPLOYEE' || code === 'EMPLOYEES' || name === 'employee' || name === 'employees') return '/employees'
+    if (code === 'MAIN_TASK' || code === 'MAIN_PROJECT' || name === 'main task' || name === 'main project') return '/main-task'
+    if (code === 'MENU_MANAGEMENT' || name === 'menu management') return '/menus'
+    if (code === 'COMPANY_SETTINGS' || name === 'company settings') return '/company-settings'
+    if (code === 'PERMISSIONS' || name === 'permissions' || name === 'permission management') return '/permissions'
+    return menu.menuUrl
+  }
   return true
 }
 
@@ -46,7 +57,7 @@ export async function createMenu(req, res) {
       const parent = await Menu.findOne({ _id: req.body.parentMenuId, companyId: req.companyId })
       if (!parent) return res.status(400).json({ success: false, message: 'Parent menu does not belong to this company' })
     }
-    const menu = await Menu.create({ ...req.body, companyId: req.companyId, parentMenuId: req.body.parentMenuId || null })
+    const menu = await Menu.create({ ...req.body, menuUrl: resolveMenuUrl(req.body), companyId: req.companyId, parentMenuId: req.body.parentMenuId || null })
     return res.status(201).json({ success: true, message: 'Menu created successfully', data: menu })
   } catch (error) {
     if (error?.code === 11000) return res.status(409).json({ success: false, message: 'Menu code already exists in this company' })
@@ -73,7 +84,7 @@ export async function updateMenu(req, res) {
       ancestorId = ancestor?.parentMenuId || null
     }
   }
-  Object.assign(menu, req.body, { companyId: req.companyId, parentMenuId: req.body.parentMenuId || null })
+  Object.assign(menu, req.body, { menuUrl: resolveMenuUrl({ ...req.body, menuCode: req.body.menuCode || menu.menuCode, menuName: req.body.menuName || menu.menuName }), companyId: req.companyId, parentMenuId: req.body.parentMenuId || null })
   await menu.save()
   return res.json({ success: true, message: 'Menu updated successfully', data: menu })
 }

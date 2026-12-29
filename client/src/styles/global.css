@@ -1,0 +1,121 @@
+@import "./tokens.css";
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--font-primary);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-primary);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.MuiOutlinedInput-root {
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #CBD5E1;
+}
+
+.MuiOutlinedInput-root.Mui-focused {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.10);
+}
+
+.MuiInputLabel-root {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.MuiButton-root {
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  padding-inline: var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.MuiIconButton-root {
+  border-radius: var(--radius-md);
+}
+
+.MuiCard-root,
+.MuiPaper-elevation0,
+.MuiPaper-elevation1 {
+  border-color: var(--border-color);
+}
+
+.MuiTableHead-root .MuiTableCell-root {
+  height: 48px;
+  padding: 10px 16px;
+  background: rgba(248, 250, 252, 0.88);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.MuiTableBody-root .MuiTableRow-root {
+  height: 56px;
+}
+
+.MuiTableBody-root .MuiTableCell-root {
+  height: 56px;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  border-color: #EDF2F7;
+}
+
+.MuiDrawer-paper {
+  box-shadow: var(--drawer-shadow);
+}
+
+.MuiDialog-paper {
+  border-radius: var(--radius-lg);
+  max-height: calc(100vh - 32px);
+}
+
+@media (max-width: 599px) {
+  .MuiButton-root {
+    min-height: 46px;
+  }
+
+  .MuiDialog-paper {
+    width: calc(100% - 24px);
+    max-width: calc(100vw - 24px);
+    margin: 12px;
+  }
+
+  .MuiTableContainer-root {
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

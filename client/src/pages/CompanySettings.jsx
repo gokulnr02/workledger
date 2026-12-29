@@ -4,6 +4,7 @@ import RestartAltIcon from '@mui/icons-material/RestartAlt'
 import SaveOutlinedIcon from '@mui/icons-material/SaveOutlined'
 import api from '../services/api'
 import { useAuth } from '../context/AuthContext'
+import PageHeader from '../components/Common/PageHeader'
 
 const defaults = {
   menuBackground: '#1E293B', menuText: '#FFFFFF', headerBackground: '#FFFFFF', headerText: '#111827',
@@ -48,12 +49,11 @@ export default function CompanySettings() {
 
   return (
     <Box>
-      <Box sx={{ display: 'flex', alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between', mb: 3, gap: 2, flexWrap: 'wrap' }}>
-        <Box>
-          <Typography component="h1" sx={{ fontSize: { xs: 26, md: 30 }, lineHeight: 1.12, letterSpacing: '-.035em', fontWeight: 850 }}>Company settings</Typography>
-          <Typography sx={{ color: 'text.secondary', mt: 0.75 }}>Customize your company identity and application branding.</Typography>
-        </Box>
-      </Box>
+      <PageHeader
+        title="Company settings"
+        description="Customize your company identity and application branding."
+        breadcrumb="Administration / Brand"
+      />
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 2 }}>{error}</Alert>}
       <Box component="form" onSubmit={save}>
         <Grid container spacing={3}>

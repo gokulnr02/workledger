@@ -36,17 +36,29 @@ const iconMap = {
   Business: BusinessIcon,
 }
 
+function resolveMenuUrl(menu) {
+  const code = String(menu.menuCode || '').toUpperCase()
+  const name = String(menu.menuName || '').toLowerCase()
+  if (code === 'EMPLOYEE' || code === 'EMPLOYEES' || name === 'employee' || name === 'employees') return '/employees'
+  if (code === 'MAIN_TASK' || code === 'MAIN_PROJECT' || name === 'main task' || name === 'main project') return '/main-task'
+  if (code === 'MENU_MANAGEMENT' || name === 'menu management') return '/menus'
+  if (code === 'COMPANY_SETTINGS' || name === 'company settings') return '/company-settings'
+  if (code === 'PERMISSIONS' || name === 'permissions' || name === 'permission management') return '/permissions'
+  return menu.menuUrl || '/'
+}
+
 function MenuNode({ menu, childrenByParent, collapsed, onNavigate, pathname }) {
   const [open, setOpen] = useState(true)
   const children = childrenByParent[menu._id] || []
   const Icon = iconMap[menu.menuIcon] || DashboardIcon
-  const active = !children.length && pathname === menu.menuUrl
+  const resolvedUrl = resolveMenuUrl(menu)
+  const active = !children.length && pathname === resolvedUrl
 
   return (
     <>
       <Tooltip title={collapsed ? menu.menuName : ''} placement="right">
         <ListItemButton
-          onClick={() => children.length ? setOpen((value) => !value) : onNavigate(menu.menuUrl)}
+          onClick={() => children.length ? setOpen((value) => !value) : onNavigate(resolvedUrl)}
           sx={{
             minHeight: 44, mx: 1, mb: 0.5, px: collapsed ? 1.7 : 1.25, borderRadius: 2,
             justifyContent: collapsed ? 'center' : 'initial',
@@ -169,6 +181,9 @@ export default function AppLayout() {
     '/menus': 'Menu Management',
     '/company-settings': 'Company Settings',
     '/profile': 'User Profile',
+    '/employees': 'Employee Master',
+    '/main-task': 'Main Task',
+    '/permissions': 'Permissions',
   }
 
   return (

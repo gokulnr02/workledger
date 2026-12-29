@@ -16,6 +16,9 @@ import SettingsIcon from '@mui/icons-material/Settings'
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
 import { createMenu, deleteMenu, getMenus, updateMenu } from '../services/menuService'
 import { useAuth } from '../context/AuthContext'
+import PageHeader from '../components/Common/PageHeader'
+import FormHeader from '../components/Common/FormHeader'
+import FormFooter from '../components/Common/FormFooter'
 
 const blankForm = {
   menuName: '', menuCode: '', menuDescription: '', menuIcon: 'Dashboard',
@@ -118,16 +121,15 @@ export default function MenuManagement() {
 
   return (
     <Box>
-      <Box sx={{ display: 'flex', alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between', mb: 3, gap: 2, flexWrap: 'wrap' }}>
-        <Box>
-          <Typography component="h1" sx={{ fontSize: { xs: 26, md: 30 }, lineHeight: 1.12, letterSpacing: '-.035em', fontWeight: 850 }}>Menu Management</Typography>
-          <Typography sx={{ color: 'text.secondary', mt: 0.75 }}>Manage workspace navigation and organize your application modules.</Typography>
-        </Box>
-        <Box sx={{ display: 'flex', gap: 1, width: { xs: '100%', sm: 'auto' } }}>
+      <PageHeader
+        title="Menu Management"
+        description="Manage workspace navigation and organize your application modules."
+        breadcrumb="Administration / Navigation"
+        actions={<>
           <IconButton onClick={load} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2 }} aria-label="Refresh"><RefreshIcon /></IconButton>
           <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} sx={{ flexGrow: { xs: 1, sm: 0 } }}>Add new menu</Button>
-        </Box>
-      </Box>
+        </>}
+      />
 
       <Grid container spacing={2} mb={3}>
         {stats.map(([label, value, color, background]) => (
@@ -213,8 +215,11 @@ export default function MenuManagement() {
 
       <Drawer anchor="right" open={drawerOpen} onClose={() => setDrawerOpen(false)}
         PaperProps={{ sx: { width: { xs: '100%', sm: 440 }, p: { xs: 2.5, sm: 3 } } }}>
-        <Typography sx={{ fontSize: 20, fontWeight: 850, mb: 0.5 }}>{editingId ? 'Edit menu' : 'Add new menu'}</Typography>
-        <Typography sx={{ color: 'text.secondary', fontSize: 12.5, mb: 3 }}>{editingId ? 'Update this workspace navigation item.' : 'Create a navigation item for this workspace.'}</Typography>
+        <FormHeader
+          title={editingId ? 'Edit menu' : 'Add new menu'}
+          description={editingId ? 'Update this workspace navigation item.' : 'Create a navigation item for this workspace.'}
+          onClose={() => setDrawerOpen(false)}
+        />
         <Box component="form" onSubmit={save} sx={{ display: 'grid', gap: 2 }}>
           <TextField required label="Menu name" value={form.menuName} onChange={(event) => setForm({ ...form, menuName: event.target.value })} />
           <TextField required label="Menu code" value={form.menuCode} onChange={(event) => setForm({ ...form, menuCode: event.target.value.toUpperCase() })} />
@@ -233,10 +238,7 @@ export default function MenuManagement() {
               <MenuItem value="ACTIVE">Active</MenuItem><MenuItem value="INACTIVE">Inactive</MenuItem>
             </TextField>
           </Box>
-          <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
-            <Button type="submit" variant="contained" sx={{ flex: 1 }}>{editingId ? 'Save changes' : 'Create menu'}</Button>
-            <Button onClick={() => setDrawerOpen(false)} sx={{ flex: 1 }}>Cancel</Button>
-          </Box>
+          <FormFooter onCancel={() => setDrawerOpen(false)} submitLabel={editingId ? 'Save changes' : 'Create menu'} />
         </Box>
       </Drawer>
 

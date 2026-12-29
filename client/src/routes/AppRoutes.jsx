@@ -8,6 +8,9 @@ import Dashboard from '../pages/Dashboard'
 import MenuManagement from '../pages/MenuManagement'
 import CompanySettings from '../pages/CompanySettings'
 import Profile from '../pages/Profile'
+import Employees from '../pages/Employees'
+import MainTasks from '../pages/MainTasks'
+import PermissionManagement from '../pages/PermissionManagement'
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth()
@@ -26,7 +29,10 @@ export default function AppRoutes() {
         <Route path="/menus" element={<MenuManagement />} />
         <Route path="/company-settings" element={<CompanySettings />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/employees" element={<Dashboard />} />
+        <Route path="/employees" element={<Employees />} />
+        <Route path="/main-task" element={<MainTasks />} />
+        <Route path="/main-task/:taskType" element={<MainTasks />} />
+        <Route path="/permissions" element={<PermissionManagement />} />
         <Route path="/orders" element={<Dashboard />} />
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />

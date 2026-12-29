@@ -1,5 +1,6 @@
 import { Avatar, Box, Button, Card, CardContent, Chip, Grid, LinearProgress, Typography } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import AddIcon from '@mui/icons-material/Add'
 import PeopleIcon from '@mui/icons-material/People'
@@ -7,33 +8,33 @@ import WorkIcon from '@mui/icons-material/Work'
 import TrendingUpIcon from '@mui/icons-material/TrendingUp'
 import SettingsIcon from '@mui/icons-material/Settings'
 import { useAuth } from '../context/AuthContext'
+import { getDashboardSummary, getRecentTasks } from '../services/dashboardService'
+import PageHeader from '../components/Common/PageHeader'
 
 export default function Dashboard() {
   const { user, company } = useAuth()
   const navigate = useNavigate()
+  const [summary, setSummary] = useState({ squareFeet: 0, fixedRent: 0, dailyRent: 0, employees: 0 })
+  const [recentTasks, setRecentTasks] = useState([])
+  useEffect(() => {
+    getDashboardSummary().then(({ data }) => setSummary(data.data)).catch(() => {})
+    getRecentTasks().then(({ data }) => setRecentTasks(data.data)).catch(() => {})
+  }, [])
   const today = new Intl.DateTimeFormat('en', { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
   const cards = [
-    { label: 'Active members', value: '24', delta: '+12%', icon: PeopleIcon, color: '#6366F1', bg: '#EEF2FF' },
-    { label: 'Open projects', value: '12', delta: '+4.6%', icon: WorkIcon, color: '#8B5CF6', bg: '#F5F3FF' },
-    { label: 'Completion', value: '84%', delta: '+8.2%', icon: TrendingUpIcon, color: '#06B6D4', bg: '#ECFEFF' },
+    { label: 'Total employees', value: String(summary.employees), delta: 'Live', icon: PeopleIcon, color: '#6366F1', bg: '#EEF2FF' },
+    { label: 'Square feet tasks', value: String(summary.squareFeet), delta: 'Live', icon: WorkIcon, color: '#8B5CF6', bg: '#F5F3FF' },
+    { label: 'Fixed and daily tasks', value: String(summary.fixedRent + summary.dailyRent), delta: 'Live', icon: TrendingUpIcon, color: '#06B6D4', bg: '#ECFEFF' },
   ]
 
   return (
     <Box>
-      <Box sx={{ display: 'flex', alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between', mb: 3, gap: 2, flexWrap: 'wrap' }}>
-        <Box>
-          <Typography sx={{ color: 'text.secondary', fontSize: 13, mb: 0.5 }}>{today}</Typography>
-          <Typography component="h1" sx={{ fontSize: { xs: 26, md: 32 }, lineHeight: 1.12, letterSpacing: '-.035em', fontWeight: 850 }}>
-            Good morning, {user?.name?.split(' ')[0] || 'there'}
-          </Typography>
-          <Typography sx={{ color: 'text.secondary', mt: 0.75 }}>Here is what is happening in {company?.companyName || 'your workspace'}.</Typography>
-        </Box>
-        {user?.role === 'SUPER_ADMIN' && (
-          <Button variant="contained" startIcon={<AddIcon />} onClick={() => navigate('/menus')} sx={{ height: 44, px: 2 }}>
-            Add menu
-          </Button>
-        )}
-      </Box>
+      <PageHeader
+        title={`Good morning, ${user?.name?.split(' ')[0] || 'there'}`}
+        description={`Here is what is happening in ${company?.companyName || 'your workspace'} · ${today}`}
+        breadcrumb="Workspace / Overview"
+        actions={user?.role === 'SUPER_ADMIN' ? <Button variant="contained" startIcon={<AddIcon />} onClick={() => navigate('/menus')}>Add menu</Button> : null}
+      />
 
       <Grid container spacing={2.5}>
         {cards.map((card) => {
@@ -109,20 +110,17 @@ export default function Dashboard() {
           <Card>
             <CardContent sx={{ p: 2.5 }}>
               <Typography sx={{ fontSize: 15, fontWeight: 850, mb: 2 }}>Recent activity</Typography>
-              {[
-                ['Team workspace created', 'Just now', 'TW'],
-                ['Monthly report reviewed', '2 hours ago', 'MR'],
-                ['Brand settings updated', 'Yesterday', 'BS'],
-              ].map(([title, time, initials], index) => (
-                <Box key={title} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, py: 1.25, borderTop: index ? '1px solid' : 0, borderColor: 'divider' }}>
-                  <Avatar sx={{ width: 38, height: 38, bgcolor: ['#EEF2FF','#ECFEFF','#F5F3FF'][index], color: ['#6366F1','#0891B2','#8B5CF6'][index], fontSize: 12, fontWeight: 850 }}>{initials}</Avatar>
+              {(recentTasks.length ? recentTasks : []).map((task, index) => (
+                <Box key={task._id} sx={{ display: 'flex', alignItems: 'center', gap: 1.5, py: 1.25, borderTop: index ? '1px solid' : 0, borderColor: 'divider' }}>
+                  <Avatar sx={{ width: 38, height: 38, bgcolor: ['#EEF2FF','#ECFEFF','#F5F3FF'][index % 3], color: ['#6366F1','#0891B2','#8B5CF6'][index % 3], fontSize: 12, fontWeight: 850 }}>{task.customerName?.[0] || 'T'}</Avatar>
                   <Box sx={{ flexGrow: 1 }}>
-                    <Typography sx={{ fontSize: 13, fontWeight: 750 }}>{title}</Typography>
-                    <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mt: 0.25 }}>{time}</Typography>
+                    <Typography sx={{ fontSize: 13, fontWeight: 750 }}>{task.customerName}</Typography>
+                    <Typography sx={{ fontSize: 11.5, color: 'text.secondary', mt: 0.25 }}>{task.taskType?.replaceAll('_',' ')} · {task.place} · {new Date(task.createdAt).toLocaleDateString()}</Typography>
                   </Box>
-                  <Chip size="small" label="Preview" variant="outlined" sx={{ height: 24, fontSize: 10.5 }} />
+                  <Chip size="small" label={task.taskId} variant="outlined" sx={{ height: 24, fontSize: 10.5 }} />
                 </Box>
               ))}
+              {!recentTasks.length && <Typography sx={{ color: 'text.secondary', py: 3 }}>No recent task records</Typography>}
             </CardContent>
           </Card>
         </Grid>

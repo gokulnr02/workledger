@@ -12,6 +12,10 @@ A complete multi-tenant SaaS starter built with React, Material UI, Node.js, Exp
 - Menu CRUD with search, sorting, pagination, and status toggles
 - Company branding management
 - Seed data for two sample companies
+- Employee Master with tenant-scoped soft delete
+- Square Feet, Fixed Rent and Daily Rent task management
+- Photo uploads and audit logging
+- Role and permission assignment
 
 ## Prerequisites
 

@@ -1,11 +1,12 @@
 import { Avatar, Box, Chip, Grid, Paper, Typography } from '@mui/material'
 import { useAuth } from '../context/AuthContext'
+import PageHeader from '../components/Common/PageHeader'
 
 export default function Profile() {
   const { user, company } = useAuth()
   return (
     <Box>
-      <Typography component="h1" sx={{ fontSize: { xs: 26, md: 30 }, letterSpacing: '-.035em', fontWeight: 850, mb: 3 }}>User profile</Typography>
+      <PageHeader title="User profile" description="Review your account and workspace information." breadcrumb="Account / Profile" />
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, md: 4 }}>
           <Paper elevation={0} sx={{ p: 3, border: '1px solid', borderColor: 'divider', borderRadius: 3, textAlign: 'center' }}>

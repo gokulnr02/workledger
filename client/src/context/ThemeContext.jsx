@@ -30,6 +30,11 @@ export function ThemeProvider({ children }) {
     shape: { borderRadius: 12 },
     typography: {
       fontFamily: '"Inter", "Manrope", "Segoe UI", sans-serif',
+      h1: { fontSize: 28, lineHeight: 1.15, letterSpacing: '-0.03em', fontWeight: 800 },
+      h2: { fontSize: 20, lineHeight: 1.25, letterSpacing: '-0.02em', fontWeight: 800 },
+      h3: { fontSize: 17, lineHeight: 1.35, fontWeight: 800 },
+      body1: { fontSize: 14, lineHeight: 1.55 },
+      body2: { fontSize: 13, lineHeight: 1.5 },
       button: { textTransform: 'none', fontWeight: 700 },
     },
     palette: {
@@ -53,7 +58,7 @@ export function ThemeProvider({ children }) {
       },
       MuiCard: {
         styleOverrides: {
-          root: { border: '1px solid rgba(148,163,184,.16)', boxShadow: '0 12px 35px rgba(15,23,42,.055)' },
+          root: { border: '1px solid rgba(148,163,184,.16)', borderRadius: 14, boxShadow: '0 8px 28px rgba(15,23,42,.055)' },
         },
       },
       MuiTextField: {
